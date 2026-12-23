@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Plays a raw 16 kHz mono s16 file in real time in place of PipeWire.
+Computer audio is the speech. The microphone hears it too (quieter, as from
+speakers), then says its first four seconds again once the other side is quiet."""
+import os, sys, time
+if "--help" in sys.argv: sys.exit()
+speech = open(os.environ["OATS_FAKE_SPEECH"], "rb").read()
+silence = lambda s: bytes(32000 * s)
+if "-P" in sys.argv:
+    data = silence(1) + speech
+else:
+    import array
+    quiet = array.array("h", speech)
+    for i in range(len(quiet)): quiet[i] //= 2
+    data = silence(1) + quiet.tobytes() + silence(4) + speech[:32000 * 4]
+start = time.time()
+for i in range(0, 10**9, 3200):
+    os.write(1, data[i:i + 3200].ljust(3200, b"\0"))
+    time.sleep(max(0, start + i / 32000 - time.time()))
