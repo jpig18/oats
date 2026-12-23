@@ -51,7 +51,7 @@ def tool(name, a):
         n = notes.get(i, {"title": "Weekly sync", "at": now.isoformat(), "notes": ""})
         private = f"<private_notes>\n{n['notes']}\n</private_notes>" if n["notes"] else '<private_notes status="empty" />'
         return (f'<meetings_data count="1">\n<meeting id="{i}" title="{n["title"]}" meeting_at="{n["at"]}" url="https://notes.granola.ai/d/{i}">\n'
-                f"{private}\n<known_participants>\n{PEOPLE['Ada']}, {PEOPLE['Grace']}\n</known_participants>\n<summary>\n### Release\n\n- Ship on **Friday**, once the notes are checked\n  - Grace reads through them on Thursday\n- The beta group had no blocking issues\n\n### Hiring\n\n- Two strong candidates for the compiler role\n- <img src=x onerror=alert(1)> stays inert\n</summary>\n</meeting>\n</meetings_data>")
+                f"{private}\n<known_participants>\n{PEOPLE['Ada']}, {PEOPLE['Grace']}\n</known_participants>\n<summary>\n### Release\n\n- Ship on **Friday**, once the notes are checked\n  - Grace reads through them on Thursday\n- The beta group had no blocking issues\n\n### Hiring\n\n- Two strong candidates for the compiler role\n- <img src=x onerror=alert(1)> First calls are next week\n</summary>\n</meeting>\n</meetings_data>")
     if name == "get_meeting_transcript":
         text = notes.get(a["meeting_id"], {}).get("transcript", "[09:00:49] Microphone: Good morning.\n\n[09:00:51] System audio: Morning. Are we still on for Friday?\n\n[09:00:55] System audio: I can check the notes the day before.\n\n[09:01:02] Microphone: That works. Let's plan on it.\n\n")
         return json.dumps({"id": a["meeting_id"], "transcript": text, "truncated": False})

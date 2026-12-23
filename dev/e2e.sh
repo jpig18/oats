@@ -32,7 +32,7 @@ env -u WAYLAND_DISPLAY DISPLAY=":$D" GDK_BACKEND=x11 XDG_RUNTIME_DIR="$RT" XDG_D
   XDG_CACHE_HOME="$RT/cache" PATH="$RT/bin:$PATH" OATS_MCP_URL="http://127.0.0.1:$PORT/mcp" OATS_SIGN_IN_URL_FILE="$OUT/url" \
   OATS_DEBUG_SCRIPT="$PWD/dev/e2e.js" nice -n 10 dbus-run-session --config-file="$RT/bus.conf" -- target/debug/oats >"$OUT/app.log" 2>&1 & PIDS+=($!)
 
-shot() { DISPLAY=":$D" gst-launch-1.0 -q ximagesrc num-buffers=1 use-damage=0 ! videoconvert ! pngenc ! filesink location="$OUT/$1.png" 2>/dev/null; }
+shot() { DISPLAY=":$D" gst-launch-1.0 -q ximagesrc num-buffers=1 use-damage=0 show-pointer=false ! videoconvert ! pngenc ! filesink location="$OUT/$1.png" 2>/dev/null; }
 sleep 4; shot welcome
 for _ in $(seq 1 100); do [ -s "$OUT/url" ] && break; sleep 0.2; done
 curl -sSL -o "$OUT/callback.html" "$(cat "$OUT/url")"
