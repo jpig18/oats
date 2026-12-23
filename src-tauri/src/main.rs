@@ -281,7 +281,7 @@ fn tidy_recordings() {
 }
 
 fn main() {
-    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("warn,rusty_oats=info")).init();
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("warn,oats=info")).init();
     whisper_rs::install_logging_hooks();
 
     tauri::Builder::default()

@@ -342,7 +342,7 @@ pub async fn upload(client: &Client, rec: &mut Recording, checkpoint: impl Fn(&R
             if i == 0 {
                 args["title"] = json!(rec.title);
                 args["meeting_started_at"] = json!(stamp(&rec.started_at));
-                args["source"] = json!({ "app": "rusty-oats", "meeting_id": rec.id });
+                args["source"] = json!({ "app": "oats", "meeting_id": rec.id });
                 args["transcript_type"] = json!("meeting");
             } else {
                 args["upload_id"] = json!(rec.upload.upload_id.as_ref().context("The upload lost its place")?);

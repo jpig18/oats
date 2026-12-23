@@ -1,5 +1,5 @@
 [package]
-name = "rusty-oats"
+name = "oats"
 version = "0.1.0"
 edition = "2021"
 description = "Unofficial Linux meeting notepad for Granola"

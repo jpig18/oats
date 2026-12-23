@@ -280,7 +280,7 @@ pub async fn revoke(http: &reqwest::Client, tokens: &Tokens) {
 /// each call gets a plain thread.
 fn with_keyring<T: Send>(f: impl FnOnce(keyring::Entry) -> keyring::Result<T> + Send) -> keyring::Result<T> {
     std::thread::scope(|s| {
-        s.spawn(|| keyring::Entry::new("rusty-oats", "granola").and_then(f))
+        s.spawn(|| keyring::Entry::new("oats", "granola").and_then(f))
             .join()
             .unwrap_or(Err(keyring::Error::NoEntry))
     })

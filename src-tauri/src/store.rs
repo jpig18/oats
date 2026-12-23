@@ -12,7 +12,7 @@ use std::{
 };
 
 pub fn data_dir() -> PathBuf {
-    dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("rusty-oats")
+    dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("oats")
 }
 
 /// Write a file only this user can read, replacing it atomically.
@@ -44,7 +44,7 @@ impl Default for Settings {
 }
 
 fn settings_path() -> PathBuf {
-    dirs::config_dir().unwrap_or_else(|| PathBuf::from(".")).join("rusty-oats/settings.json")
+    dirs::config_dir().unwrap_or_else(|| PathBuf::from(".")).join("oats/settings.json")
 }
 
 pub fn load_settings() -> Settings {

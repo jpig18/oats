@@ -47,7 +47,7 @@ impl Client {
     pub fn new() -> Result<Self> {
         Ok(Self {
             http: reqwest::Client::builder()
-                .user_agent(concat!("rusty-oats/", env!("CARGO_PKG_VERSION")))
+                .user_agent(concat!("oats/", env!("CARGO_PKG_VERSION")))
                 .connect_timeout(Duration::from_secs(15))
                 .read_timeout(Duration::from_secs(90))
                 .build()?,
@@ -163,7 +163,7 @@ impl Client {
                 json!({
                     "protocolVersion": PROTOCOL_VERSION,
                     "capabilities": {},
-                    "clientInfo": { "name": "rusty-oats", "version": env!("CARGO_PKG_VERSION") }
+                    "clientInfo": { "name": "oats", "version": env!("CARGO_PKG_VERSION") }
                 }),
             );
             let (reply, id) = self.post(token, None, &body).await?;

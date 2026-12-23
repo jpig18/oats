@@ -3,18 +3,18 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 data="${XDG_DATA_HOME:-$HOME/.local/share}"
-install -Dm755 target/release/rusty-oats "$HOME/.local/bin/rusty-oats"
-install -Dm644 src-tauri/icons/icon.png "$data/icons/hicolor/512x512/apps/rusty-oats.png"
+install -Dm755 target/release/oats "$HOME/.local/bin/oats"
+install -Dm644 src-tauri/icons/icon.png "$data/icons/hicolor/512x512/apps/oats.png"
 mkdir -p "$data/applications"
 # The file name and StartupWMClass both match the window, which is how the dock finds the icon.
-cat > "$data/applications/rusty-oats.desktop" <<X
+cat > "$data/applications/oats.desktop" <<X
 [Desktop Entry]
 Type=Application
 Name=Oats
 Comment=Meeting notes with your Granola account
-Exec="$HOME/.local/bin/rusty-oats"
-Icon=$data/icons/hicolor/512x512/apps/rusty-oats.png
-StartupWMClass=rusty-oats
+Exec="$HOME/.local/bin/oats"
+Icon=$data/icons/hicolor/512x512/apps/oats.png
+StartupWMClass=oats
 Categories=Office;
 Terminal=false
 X

@@ -57,9 +57,9 @@ The last command drives the real app against a mock of Granola on a private X di
 
 | What | Where |
 | --- | --- |
-| Recordings (text only) | `~/.local/share/rusty-oats/recordings`, removed a week after they reach Granola |
-| Speech models | `~/.local/share/rusty-oats/models` |
-| Settings | `~/.config/rusty-oats/settings.json` |
+| Recordings (text only) | `~/.local/share/oats/recordings`, removed a week after they reach Granola |
+| Speech models | `~/.local/share/oats/models` |
+| Settings | `~/.config/oats/settings.json` |
 
 Tell people when you're transcribing them. Many places require consent.
 

@@ -14,10 +14,10 @@ XVFB=$(command -v Xvfb || echo "$XROOT/usr/bin/Xvfb")
 RT=$(mktemp -d); chmod 700 "$RT"; PIDS=()
 trap 'kill "${PIDS[@]}" 2>/dev/null; wait 2>/dev/null; rm -rf "$RT"' EXIT
 
-mkdir -p "$RT/bin" "$RT/data/rusty-oats/models" "$RT/config/rusty-oats"
+mkdir -p "$RT/bin" "$RT/data/oats/models" "$RT/config/oats"
 ln -s "$PWD/dev/fake-pw-record" "$RT/bin/pw-record"
-ln -s "$(realpath "$OATS_TEST_MODEL")" "$RT/data/rusty-oats/models/ggml-base.bin"
-echo '{"model":"base","language":"en"}' > "$RT/config/rusty-oats/settings.json"
+ln -s "$(realpath "$OATS_TEST_MODEL")" "$RT/data/oats/models/ggml-base.bin"
+echo '{"model":"base","language":"en"}' > "$RT/config/oats/settings.json"
 # A bus with no activatable services: no keyring prompt, no portals.
 cat > "$RT/bus.conf" <<'X'
 <!DOCTYPE busconfig PUBLIC "-//freedesktop//DTD D-Bus Bus Configuration 1.0//EN" "http://www.freedesktop.org/standards/dbus/1.0/busconfig.dtd">
@@ -30,7 +30,7 @@ python3 dev/mock_granola.py "$PORT" "$OUT/mock.log" 2>"$OUT/mock.err" & PIDS+=($
 sleep 1
 env -u WAYLAND_DISPLAY DISPLAY=":$D" GDK_BACKEND=x11 XDG_RUNTIME_DIR="$RT" XDG_DATA_HOME="$RT/data" XDG_CONFIG_HOME="$RT/config" \
   XDG_CACHE_HOME="$RT/cache" PATH="$RT/bin:$PATH" OATS_MCP_URL="http://127.0.0.1:$PORT/mcp" OATS_SIGN_IN_URL_FILE="$OUT/url" \
-  OATS_DEBUG_SCRIPT="$PWD/dev/e2e.js" nice -n 10 dbus-run-session --config-file="$RT/bus.conf" -- target/debug/rusty-oats >"$OUT/app.log" 2>&1 & PIDS+=($!)
+  OATS_DEBUG_SCRIPT="$PWD/dev/e2e.js" nice -n 10 dbus-run-session --config-file="$RT/bus.conf" -- target/debug/oats >"$OUT/app.log" 2>&1 & PIDS+=($!)
 
 shot() { DISPLAY=":$D" gst-launch-1.0 -q ximagesrc num-buffers=1 use-damage=0 ! videoconvert ! pngenc ! filesink location="$OUT/$1.png" 2>/dev/null; }
 sleep 4; shot welcome
@@ -46,6 +46,6 @@ for _ in $(seq 1 500); do
   sleep 0.2
 done
 sleep 1; shot final
-cp -r "$RT/data/rusty-oats/recordings" "$OUT/" 2>/dev/null
-ls -l "$RT/data/rusty-oats/"
+cp -r "$RT/data/oats/recordings" "$OUT/" 2>/dev/null
+ls -l "$RT/data/oats/"
 grep -q '"revoked"' "$OUT/mock.log" && echo "E2E PASS" || { echo "E2E FAIL (see $OUT)"; exit 1; }
